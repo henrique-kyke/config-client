@@ -1,0 +1,30 @@
+server:
+  port: 8081
+spring:
+  profiles:
+    active: dev
+  application:
+    name: client-config
+  config:
+    import: optional:configserver:http://localhost:8080/config
+  cloud:
+    config:
+      name: client-config
+      profile: default
+      fail-fast: false
+      retry:
+        initial-interval: 1000
+        max-attempts: 6
+        max-interval: 2000
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh, busrefresh
+client-config-dev:
+  countries:
